@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101014">
+  <title>Mixoura | Creator Dashboard</title>
+  <style>
+    :root{--bg:#0b0b10;--panel:#15151d;--panel2:#1c1c27;--line:#292938;--text:#f5f5fb;--muted:#a2a2b3;--accent:#a78bfa;--green:#77e0ad}
+    *{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 85% 0%,#282044 0,transparent 34%),var(--bg);color:var(--text);font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
+    .wrap{max-width:1050px;margin:auto;padding:24px 18px 50px}.top{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:28px}
+    .brand{font-weight:900;letter-spacing:3px;font-size:25px}.brand span{color:var(--accent)}.tag{color:var(--muted);font-size:12px;letter-spacing:1.5px}
+    .status{border:1px solid #345a49;color:var(--green);padding:7px 11px;border-radius:99px;font-size:12px}
+    h1{font-size:clamp(28px,5vw,42px);line-height:1.1;margin:0 0 10px}.sub{color:var(--muted);max-width:620px;margin:0 0 24px}
+    .hero{background:linear-gradient(120deg,#211b35,#171722 65%);border:1px solid #38304d;border-radius:22px;padding:25px;margin-bottom:18px}
+    .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}.stat,.card{background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:17px}
+    .stat b{display:block;font-size:27px}.stat small,.muted{color:var(--muted)}
+    .grid{display:grid;grid-template-columns:1.1fr .9fr;gap:14px}.card h2{font-size:17px;margin:0 0 14px}
+    .row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid var(--line)}.row:last-child{border:0}
+    .pill{font-size:11px;padding:5px 9px;border-radius:99px;background:#29243a;color:#d4c7ff}.pill.pending{background:#3a3020;color:#ffd58a}
+    button{border:0;border-radius:11px;padding:11px 15px;background:var(--accent);color:#171321;font-weight:750;font-size:14px;cursor:pointer}
+    button.secondary{background:var(--panel2);color:var(--text);border:1px solid var(--line)}
+    .actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:15px}input,select{width:100%;padding:11px;background:#101018;color:var(--text);border:1px solid var(--line);border-radius:10px;margin:5px 0 12px}
+    label{font-size:12px;color:var(--muted)}.note{font-size:12px;color:var(--muted);margin-top:16px}
+    @media(max-width:700px){.grid{grid-template-columns:1fr}.stats{grid-template-columns:1fr}.top{align-items:flex-start;flex-direction:column}}
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header class="top">
+      <div><div class="brand">MIX<span>OURA</span></div><div class="tag">AUTOMATED GAMING EDITS</div></div>
+      <div class="status">● PROJECT STARTED</div>
+    </header>
+    <section class="hero">
+      <div class="tag">CREATOR CONTROL CENTER</div>
+      <h1>Your Minecraft edits.<br>One place to manage.</h1>
+      <p class="sub">Plan three short-form videos per day for TikTok and YouTube Shorts. This is the first dashboard prototype; publishing and automatic editing will be connected in later steps.</p>
+      <button onclick="document.getElementById('queue').scrollIntoView({behavior:'smooth'})">View video queue</button>
+    </section>
+    <section class="stats">
+      <div class="stat"><b>3 / day</b><small>Daily publishing target</small></div>
+      <div class="stat"><b>2</b><small>Platforms selected</small></div>
+      <div class="stat"><b>0</b><small>Videos approved today</small></div>
+    </section>
+    <section class="grid">
+      <div class="card" id="queue">
+        <h2>Today's video queue</h2>
+        <div class="row"><div><b>Video 01</b><div class="muted">Minecraft edit · Slot 1</div></div><span class="pill pending">Needs source</span></div>
+        <div class="row"><div><b>Video 02</b><div class="muted">Minecraft edit · Slot 2</div></div><span class="pill pending">Needs source</span></div>
+        <div class="row"><div><b>Video 03</b><div class="muted">Minecraft edit · Slot 3</div></div><span class="pill pending">Needs source</span></div>
+        <div class="actions"><button class="secondary" onclick="alert('The video intake workflow will be added in the next build step.')">Add a video source</button><button onclick="alert('Publishing is not connected yet. We will add account authorization before enabling it.')">Publishing settings</button></div>
+      </div>
+      <div class="card">
+        <h2>Project settings</h2>
+        <label for="platforms">Publishing platforms</label>
+        <select id="platforms"><option>TikTok + YouTube Shorts</option></select>
+        <label for="target">Daily target</label>
+        <select id="target"><option>3 videos per day</option></select>
+        <label for="approval">Publishing approval</label>
+        <select id="approval"><option>Manual approval required</option></select>
+        <p class="note">Only use videos you own or have permission to edit and repost. Use music licensed for the platforms where you publish.</p>
+      </div>
+    </section>
+    <p class="note">MIXOURA prototype · Version 0.1 · No accounts connected yet.</p>
+  </main>
+</body>
+</html>
